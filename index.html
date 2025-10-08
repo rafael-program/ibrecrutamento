@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recrutamento - Império de Biolos</title>
+    <style>
+        :root {
+            --primary: #1a3a5f;
+            --secondary: #d4af37;
+            --accent: #2c5aa0;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2.8rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .recruitment-banner {
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        
+        section {
+            background-color: white;
+            margin: 30px 0;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        h3 {
+            color: var(--accent);
+            margin: 25px 0 15px;
+        }
+        
+        .department {
+            margin-bottom: 30px;
+        }
+        
+        .job-position {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .job-position h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .requirements {
+            margin-top: 15px;
+        }
+        
+        .requirements ul {
+            padding-left: 20px;
+        }
+        
+        .requirements li {
+            margin-bottom: 5px;
+        }
+        
+        .note-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+        
+        .location {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .location-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .benefits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .benefit {
+            flex: 1;
+            min-width: 200px;
+            background-color: var(--light);
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .benefit-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .contact {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 40px 20px;
+            border-radius: 8px;
+        }
+        
+        .contact h2 {
+            color: white;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 25px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        
+        .apply-btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .apply-btn:hover {
+            background-color: #c19b2a;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .benefits {
+                flex-direction: column;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🏛</span>
+                IMPÉRIO DE BIOLOS
+            </div>
+            <p class="tagline">Uma nova forma de ver e fazer Angola</p>
+            <div class="recruitment-banner">
+                📢 RECRUTAMENTO ESPECIAL 2025
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="intro">
+            <h2>Sobre Nós</h2>
+            <p>O Império de Biolos é uma empresa multifuncional em fase de criação, voltada para a solução de problemas reais e execução de projetos personalizados.</p>
+            <p>Estamos a construir algo sólido, inovador e com impacto social, com sede na Província de Luanda, Município de Hoji ya Henda, Bairro Petrangol, Rua Gota de Água (imediações do Mercado Informal dos Kwanza).</p>
+            <p>🎯 O nosso objetivo é ser referência em Angola e no mundo, oferecendo serviços de tecnologia, design, segurança, consultoria e inovação empresarial.</p>
+            <p>Hoje, trabalhamos pela fé e pela vontade de criar um futuro melhor. Temos projetos prestes a sair do papel e precisamos de pessoas com garra, determinação e espírito de missão para crescer connosco.</p>
+        </section>
+        
+        <section class="vacancies">
+            <h2>Vagas Abertas</h2>
+            <p class="note">(fase inicial sem salário)</p>
+            
+            <div class="department">
+                <h3>Direção Executiva e Jurídica</h3>
+                
+                <div class="job-position">
+                    <h4>Assistente Executivo (1 vaga)</h4>
+                    <p>Apoio administrativo, gestão de agendas, redação de documentos oficiais e acompanhamento de processos internos.</p>
+                </div>
+                
+                <div class="job-position">
+                    <h4>Assessor Jurídico (1 vaga)</h4>
+                    <p>Cuida de contratos, direitos autorais, propriedade intelectual, registos e legalização de aplicativos e produtos digitais.</p>
+                </div>
+            </div>
+            
+            <div class="department">
+                <h3>Departamento de Inovação e Desenvolvimento Tecnológico</h3>
+                
+                <div class="job-position">
+                    <h4>Engenheiros Informáticos (2 vagas)</h4>
+                    <p>Experientes em redes de computadores (1 Vaga), Experientes em Desenvolvimento (Web, Softwares) (1 Vaga)</p>
+                </div>
+            </div>
+            
+            <div class="department">
+                <h3>Departamento de Comunicação e Marketing Digital</h3>
+                
+                <div class="job-position">
+                    <h4>Director de Comunicação (1 vaga)</h4>
+                    <p>Define estratégias de divulgação e gestão da imagem institucional.</p>
+                </div>
+                
+                <div class="job-position">
+                    <h4>Gestor de Redes Sociais (1 vaga)</h4>
+                    <p>Cuida da presença digital, campanhas e interações online.</p>
+                </div>
+                
+                <div class="job-position">
+                    <h4>Designer Gráfico / Multimédia (1 vaga)</h4>
+                    <p>Cria identidade visual, artes publicitárias e materiais promocionais.</p>
+                </div>
+                
+                <div class="job-position">
+                    <h4>Roteirista / Produtor de Conteúdo (1 vaga)</h4>
+                    <p>Produz vídeos, textos e campanhas de lançamento dos aplicativos.</p>
+                </div>
+            </div>
+            
+            <div class="department">
+                <h3>Departamento Administrativo e Financeiro</h3>
+                
+                <div class="job-position">
+                    <h4>Director Administrativo e Financeiro (1 vaga)</h4>
+                    <p>Controla contas, orçamentos, pagamentos e relatórios.</p>
+                </div>
+                
+                <div class="job-position">
+                    <h4>Contabilista (1 vaga)</h4>
+                    <p>Organiza as finanças, controla despesas e garante conformidade fiscal.</p>
+                </div>
+                
+                <div class="job-position">
+                    <h4>Secretária / Recepcionista (1 vaga)</h4>
+                    <p>Atende clientes, organiza documentos e apoia a gestão interna.</p>
+                </div>
+            </div>
+            
+            <div class="department">
+                <h3>Departamento de Recursos Humanos</h3>
+                
+                <div class="job-position">
+                    <h4>Gestor de RH (1 vaga)</h4>
+                    <p>Responsável por recrutamento, avaliação e gestão do pessoal.</p>
+                </div>
+                
+                <div class="job-position">
+                    <h4>Assistente de RH (1 vaga)</h4>
+                    <p>Apoio administrativo, controle de assiduidade e integração de novos membros.</p>
+                </div>
+            </div>
+            
+            <div class="department">
+                <h3>Técnicos de Informática e Atendimento ao Público (15 vagas – homens e mulheres)</h3>
+                <p>Estes serão os responsáveis por gerir a plataforma comercial da empresa, auxiliando tanto vendedores como compradores no processo de inscrição, suporte e utilização da plataforma.</p>
+                
+                <div class="requirements">
+                    <h4>Requisitos principais:</h4>
+                    <ul>
+                        <li>Conhecimentos sólidos de informática na ótica do utilizador</li>
+                        <li>Boa capacidade de atendimento e comunicação</li>
+                        <li>Eficiência, paciência e proatividade</li>
+                        <li>Espírito de equipa e foco em soluções</li>
+                    </ul>
+                    
+                    <h4>Funções principais:</h4>
+                    <ul>
+                        <li>Apoiar vendedores e compradores durante o registo na plataforma</li>
+                        <li>Fornecer suporte técnico básico e orientações</li>
+                        <li>Garantir organização e segurança dos dados</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="important-note">
+            <h2>Nota Importante</h2>
+            <div class="note-box">
+                <p>Neste momento, não oferecemos salário.</p>
+                <p>O trabalho é por fé e visão, com possibilidade de crescimento e remuneração assim que os nossos projetos começarem a gerar receitas.</p>
+                <p>👉🏾 Algumas vezes poderemos apoiar com o valor do táxi, outras será mesmo pela força de vontade e dedicação até que tudo dê frutos.</p>
+            </div>
+            
+            <div class="location">
+                <span class="location-icon">📍</span>
+                <div>
+                    <h4>Localização</h4>
+                    <p>Hoji ya Henda – Petrangol, nas imediações do Mercado Informal dos Kwanza.</p>
+                    <p>De preferência candidatos que residam em Cazenga, Cacuaco ou São Paulo para facilitar deslocações.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="benefits-section">
+            <h2>Por que entrar agora?</h2>
+            <div class="benefits">
+                <div class="benefit">
+                    <div class="benefit-icon">🌱</div>
+                    <h4>Construção desde a raiz</h4>
+                    <p>Estarás a construir uma empresa desde a raiz</p>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">💡</div>
+                    <h4>Espaço para talento</h4>
+                    <p>Terás espaço para mostrar o teu talento e crescer connosco</p>
+                </div>
+                <div class="benefit">
+                    <div class="benefit-icon">🏆</div>
+                    <h4>Vitória partilhada</h4>
+                    <p>Quando a vitória chegar, ela será também tua</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="contact">
+            <h2>Candidaturas</h2>
+            <p>Envia o teu nome + área + breve apresentação para:</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="contact-icon">✉</span>
+                    <span>imperiodebiolo@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>(+244) 943 245 863 / 941 815 108</span>
+                </div>
+            </div>
+            
+            <a href="mailto:imperiodebiolo@email.com?subject=Candidatura%20Império%20de%20Biolos" class="apply-btn">Candidatar-se Agora</a>
+            
+            <p style="margin-top: 30px; font-style: italic;">✨ Se tens fé, talento e vontade de fazer história, junta-te a nós.</p>
+            <p style="font-weight: bold;">👉🏾 O futuro começa agora no IMPÉRIO DE BIOLOS.</p>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2025 Império de Biolos – Comércio e Serviços (SU), LDA. Todos os direitos reservados.</p>
+            <p>Império de Biolos – Uma nova forma de ver e fazer Angola, LDA. </p>
+        </div>
+    </footer>
+</body>
+</html>
